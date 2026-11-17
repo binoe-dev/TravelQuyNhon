@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quy Nhơn 28/11</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=Bricolage+Grotesque:wght@700;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout idea: một cột cho điện thoại, thẻ mở ra để xem cảnh và bản đồ */
+  --ink:#0C3B46;
+  --muted:#43606A;
+  --ground:#EEF5F2;
+  --card:#FFFFFF;
+  --line:#D3E3DE;
+  --sea:#0F6F7C;
+  --coral:#B33F1D;
+  --display:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;
+  --body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:620px;margin:0 auto;padding:0 16px 56px}
+.hero{margin:0 -16px;position:relative}
+.banner{display:block;width:100%;height:230px}
+.hero-text{padding:20px 16px 0}
+.date{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:13px;letter-spacing:.06em;padding:6px 12px;border-radius:99px}
+h1{font-family:var(--display);font-weight:800;font-size:44px;line-height:1.02;margin:14px 0 8px;letter-spacing:-.02em;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 16px;max-width:46ch}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.legend{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:700;padding:5px 11px;border-radius:99px}
+.chip.food{background:#FCE3D8;color:#A9361A}.chip.drink{background:#FDEBB9;color:#7A4D00}.chip.see{background:#D6EEF0;color:#0B5560}.chip.shop{background:#DDF0E1;color:#25603B}
+.toggle{margin-left:auto;font:inherit;font-weight:700;font-size:14px;color:var(--sea);background:none;border:1.5px solid var(--sea);border-radius:99px;padding:9px 16px;min-height:44px;cursor:pointer}
+.toggle:hover{background:#E1F1EF}
+.sec{margin-top:34px}
+.sec-head{display:flex;flex-direction:column;margin-bottom:12px}
+.sec-head h2{font-family:var(--display);font-weight:800;font-size:26px;margin:0;line-height:1.1}
+.sec-head p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.list{display:flex;flex-direction:column;gap:10px}
+.stop{background:var(--card);border:1.5px solid var(--line);border-radius:20px;overflow:hidden;--c-bg:#D6EEF0;--c-fg:#0B5560}
+.stop.cat-food{--c-bg:#FCE3D8;--c-fg:#A9361A}.stop.cat-drink{--c-bg:#FDEBB9;--c-fg:#7A4D00}.stop.cat-see{--c-bg:#D6EEF0;--c-fg:#0B5560}.stop.cat-shop{--c-bg:#DDF0E1;--c-fg:#25603B}
+.stop[open]{border-color:var(--c-fg);box-shadow:0 6px 22px rgba(12,59,70,.12)}
+summary{display:grid;grid-template-columns:62px 1fr auto auto;align-items:center;gap:10px;padding:14px 14px 14px 12px;min-height:68px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible,.btn:focus-visible,.toggle:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.time{font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.main{display:flex;flex-direction:column;min-width:0}
+.name{font-weight:700;font-size:17px;line-height:1.25}
+.short{font-size:14px;color:var(--muted);line-height:1.35}
+.pin{width:34px;height:34px;border-radius:12px;background:var(--c-bg);color:var(--c-fg);display:flex;align-items:center;justify-content:center}
+.chev{color:var(--muted);transition:transform .2s ease}
+.stop[open] .chev{transform:rotate(180deg)}
+.photo{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;background:var(--c-bg)}
+.scene{display:block;width:100%;height:auto;aspect-ratio:600/280;background:var(--c-bg)}
+.inner{padding:16px 16px 18px;display:flex;flex-direction:column;gap:12px}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;color:var(--c-fg);background:var(--c-bg);padding:3px 10px;border-radius:99px}
+.desc{margin:0;font-size:15.5px;line-height:1.6;max-width:60ch}
+.facts{margin:0;display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:12px}
+.fact{display:grid;grid-template-columns:96px 1fr;gap:10px;font-size:14.5px}
+.fact dt{color:var(--muted);font-weight:600}
+.fact dd{margin:0}
+.warn{margin:0;font-size:14px;line-height:1.5;color:#6B3A00;background:#FFF1D6;border-radius:12px;padding:10px 12px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:14px;font-weight:700;font-size:15px;text-decoration:none}
+.btn.primary{background:var(--sea);color:#fff}
+.btn.primary:hover{background:#0B5A66}
+.btn.ghost{border:1.5px solid var(--sea);color:var(--sea);background:#fff}
+.btn.ghost:hover{background:#E1F1EF}
+.note-row{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:center;padding:12px 14px 12px 12px;border:1.5px dashed #C9B58A;border-radius:20px;background:#F6EBD0}
+.note-row .time{color:#6B4A12}
+.tips{margin-top:34px;display:flex;flex-direction:column;gap:12px}
+.tip{border-radius:20px;padding:16px 18px}
+.tip h3{font-family:var(--display);font-size:19px;margin:0 0 4px;line-height:1.2}
+.tip p{margin:0;font-size:15px;line-height:1.55;max-width:60ch}
+.tip.sea{background:#D6EEF0}.tip.leaf{background:#DDF0E1}
+.foot{margin-top:28px;color:var(--muted);font-size:13.5px;line-height:1.6}
+@media (max-width:420px){h1{font-size:38px}.fact{grid-template-columns:84px 1fr}summary{grid-template-columns:54px 1fr auto auto}}
+@media (prefers-reduced-motion:reduce){.chev{transition:none}}
+
+.shell{max-width:1000px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:300px minmax(0,640px);gap:28px;justify-content:center;align-items:start}
+.wrap{max-width:none;margin:0;padding:0 0 56px;min-width:0}
+.hero{margin:0}
+.banner{border-radius:0 0 24px 24px}
+.hero-text{padding:20px 0 0}
+.stop{scroll-margin-top:24px}
+.pin{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+.stop.cur{border-color:var(--c-fg);box-shadow:0 0 0 3px var(--c-bg)}
+.stop.cur[open]{box-shadow:0 0 0 3px var(--c-bg),0 6px 22px rgba(12,59,70,.12)}
+.map-col{position:sticky;top:16px;height:calc(100vh - 32px);max-height:760px;align-self:start}
+.map-card{position:relative;height:100%;border-radius:24px;overflow:hidden;border:1.5px solid var(--line);background:#CBE7EA}
+.map{display:block;width:100%;height:100%;background:#CBE7EA}
+.mk{cursor:pointer;outline:none;--c-bg:#D6EEF0;--c-fg:#0B5560}
+.mk.cat-food{--c-bg:#FCE3D8;--c-fg:#A9361A}.mk.cat-drink{--c-bg:#FDEBB9;--c-fg:#7A4D00}.mk.cat-see{--c-bg:#D6EEF0;--c-fg:#0B5560}.mk.cat-shop{--c-bg:#DDF0E1;--c-fg:#25603B}
+.mk-in{transform-box:fill-box;transform-origin:center;transition:transform .3s ease}
+.mk .dot{fill:var(--c-bg);stroke:var(--c-fg);stroke-width:2.5}
+.mk.est .dot{stroke-dasharray:3.5 2.5}
+.mk text{fill:var(--c-fg);font:800 12px var(--body);text-anchor:middle;pointer-events:none;transition:opacity .2s}
+.mk.past .dot{fill:var(--c-fg)}
+.mk.past text{fill:#fff}
+.mk .pulse{fill:var(--c-fg);opacity:0;transform-box:fill-box;transform-origin:center;pointer-events:none}
+.mk.on .mk-in{transform:scale(1.5)}
+.mk.on .dot{fill:var(--c-fg);stroke:#fff;stroke-width:3}
+.mk.on text{fill:#fff}
+.mk.on .pulse{animation:mkpulse 1.8s ease-out infinite}
+.map.ov .mk:not(.on) .mk-in{transform:scale(.62)}
+.map.ov .mk:not(.on) text{opacity:0}
+.mk:focus-visible .dot{stroke:#000;stroke-width:4}
+@keyframes mkpulse{from{transform:scale(1);opacity:.4}to{transform:scale(2.6);opacity:0}}
+.lab text{font:600 italic 13px var(--body);text-anchor:middle;pointer-events:none}
+.lab .sea-t{fill:#3F8B95;letter-spacing:.08em}
+.lab .land-t{fill:#7A6A45;font-style:normal;font-weight:700;letter-spacing:.06em}
+.north{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;align-items:center;gap:0;background:rgba(255,255,255,.9);border-radius:10px;padding:5px 7px 3px;font-size:11px;font-weight:800;color:var(--ink);line-height:1}
+.map-btn{position:absolute;right:12px;top:12px;font:inherit;font-weight:700;font-size:13px;color:var(--sea);background:#fff;border:1.5px solid var(--sea);border-radius:99px;padding:0 14px;min-height:40px;cursor:pointer}
+.map-btn:hover{background:#E1F1EF}
+.map-btn[aria-pressed="true"]{background:var(--sea);color:#fff}
+.map-btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.map-now{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.95);border-radius:16px;padding:9px 12px;box-shadow:0 4px 18px rgba(12,59,70,.18);--c-bg:#D6EEF0;--c-fg:#0B5560}
+.map-now.cat-food{--c-bg:#FCE3D8;--c-fg:#A9361A}.map-now.cat-drink{--c-bg:#FDEBB9;--c-fg:#7A4D00}.map-now.cat-see{--c-bg:#D6EEF0;--c-fg:#0B5560}.map-now.cat-shop{--c-bg:#DDF0E1;--c-fg:#25603B}
+.mn-n{flex:none;width:34px;height:34px;border-radius:12px;background:var(--c-bg);color:var(--c-fg);font-weight:800;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.mn-txt{display:flex;flex-direction:column;min-width:0}
+.mn-t{font-weight:700;font-size:15px;line-height:1.25;color:var(--ink)}
+.mn-s{font-size:12.5px;color:var(--muted);line-height:1.3}
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:0;max-width:640px}
+  .map-col{top:0;z-index:30;height:188px;max-height:none;margin:0 -16px;padding:8px 16px;background:var(--ground)}
+  .stop{scroll-margin-top:204px}
+  .banner{height:190px}
+  .map-now{padding:6px 10px;bottom:10px}
+  .mn-n{width:28px;height:28px;border-radius:10px;font-size:14px}
+  .mn-s{display:none}
+  .north{display:none}
+}
+@media (prefers-reduced-motion:reduce){.mk-in,.mk text{transition:none}.mk.on .pulse{animation:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="map-col" aria-label="Sơ đồ tuyến đi">
+<div class="map-card">
+<svg id="map" class="map ov" viewBox="0 0 1027 1106" role="group" aria-label="Sơ đồ minh họa tuyến đi trong ngày">
+<path d="M-900.0 2005.7 L405.4 2005.7 L405.4 1188.6 L408.8 1184.1 L415.5 1175.2 L425.7 1161.7 L439.2 1143.7 L452.7 1124.7 L466.2 1104.7 L479.7 1083.6 L493.2 1061.5 L504.6 1042.8 L513.7 1027.6 L520.6 1015.9 L525.3 1007.6 L529.4 997.9 L532.8 986.8 L535.5 974.4 L537.5 960.6 L538.7 945.9 L539.0 930.4 L538.5 914.1 L537.2 897.0 L537.0 881.5 L538.0 867.7 L540.2 855.5 L543.6 845.0 L547.8 833.7 L552.9 821.5 L558.8 808.5 L565.5 794.7 L572.6 781.2 L580.1 768.1 L587.8 755.3 L595.9 742.9 L604.6 729.8 L613.7 715.9 L623.3 701.4 L633.4 686.2 L645.1 672.1 L658.3 658.9 L673.0 646.8 L689.2 635.8 L705.7 624.7 L722.6 613.7 L739.9 602.6 L757.4 591.5 L775.3 577.0 L793.6 559.1 L812.2 537.6 L831.1 512.8 L848.3 487.5 L863.8 462.0 L877.7 436.1 L889.9 409.8 L901.0 384.2 L911.1 359.4 L920.3 335.2 L928.4 311.7 L935.1 288.9 L940.5 266.8 L944.6 245.3 L947.3 224.6 L949.0 203.9 L949.6 183.1 L949.3 162.4 L948.0 141.7 L947.5 122.0 L947.8 103.3 L949.0 85.7 L951.0 69.1 L950.3 52.2 L946.9 34.9 L940.9 17.3 L932.1 -0.7 L923.8 -16.2 L916.0 -29.4 L908.8 -40.1 L902.0 -48.4 L896.9 -54.6 L893.6 -58.7 L891.9 -60.8 L891.9 -900.0 L-900.0 -900.0z" fill="#F4ECD8"/>
+<path d="M768 857q9-6 18 0t18 0t18 0" fill="none" stroke="#ffffff" stroke-width="2" opacity=".6" stroke-linecap="round"/><path d="M881 746q9-6 18 0t18 0t18 0" fill="none" stroke="#ffffff" stroke-width="2" opacity=".6" stroke-linecap="round"/><path d="M768 967q9-6 18 0t18 0t18 0" fill="none" stroke="#ffffff" stroke-width="2" opacity=".6" stroke-linecap="round"/><path d="M973 553q9-6 18 0t18 0t18 0" fill="none" stroke="#ffffff" stroke-width="2" opacity=".6" stroke-linecap="round"/><path d="M1011 359q9-6 18 0t18 0t18 0" fill="none" stroke="#ffffff" stroke-width="2" opacity=".6" stroke-linecap="round"/><path d="M676 1078q9-6 18 0t18 0t18 0" fill="none" stroke="#ffffff" stroke-width="2" opacity=".6" stroke-linecap="round"/><path d="M1016 193q9-6 18 0t18 0t18 0" fill="none" stroke="#ffffff" stroke-width="2" opacity=".6" stroke-linecap="round"/><path d="M884 608q9-6 18 0t18 0t18 0" fill="none" stroke="#ffffff" stroke-width="2" opacity=".6" stroke-linecap="round"/>
+<path d="M405.4 1188.6 L408.8 1184.1 L415.5 1175.2 L425.7 1161.7 L439.2 1143.7 L452.7 1124.7 L466.2 1104.7 L479.7 1083.6 L493.2 1061.5 L504.6 1042.8 L513.7 1027.6 L520.6 1015.9 L525.3 1007.6 L529.4 997.9 L532.8 986.8 L535.5 974.4 L537.5 960.6 L538.7 945.9 L539.0 930.4 L538.5 914.1 L537.2 897.0 L537.0 881.5 L538.0 867.7 L540.2 855.5 L543.6 845.0 L547.8 833.7 L552.9 821.5 L558.8 808.5 L565.5 794.7 L572.6 781.2 L580.1 768.1 L587.8 755.3 L595.9 742.9 L604.6 729.8 L613.7 715.9 L623.3 701.4 L633.4 686.2 L645.1 672.1 L658.3 658.9 L673.0 646.8 L689.2 635.8 L705.7 624.7 L722.6 613.7 L739.9 602.6 L757.4 591.5 L775.3 577.0 L793.6 559.1 L812.2 537.6 L831.1 512.8 L848.3 487.5 L863.8 462.0 L877.7 436.1 L889.9 409.8 L901.0 384.2 L911.1 359.4 L920.3 335.2 L928.4 311.7 L935.1 288.9 L940.5 266.8 L944.6 245.3 L947.3 224.6 L949.0 203.9 L949.6 183.1 L949.3 162.4 L948.0 141.7 L947.5 122.0 L947.8 103.3 L949.0 85.7 L951.0 69.1 L950.3 52.2 L946.9 34.9 L940.9 17.3 L932.1 -0.7 L923.8 -16.2 L916.0 -29.4 L908.8 -40.1 L902.0 -48.4 L896.9 -54.6 L893.6 -58.7 L891.9 -60.8" fill="none" stroke="#86BDC4" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+<path id="route-rest" d="" fill="none" stroke="#6F8E97" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+<path id="route-done" d="" fill="none" stroke="#B33F1D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+<g class="lab" data-x="892" data-y="874"><text class="sea-t">Biển Đông</text></g><g class="lab" data-x="411" data-y="677"><text class="land-t">Quy Nhơn</text></g>
+<g class="mk cat-food est" data-i="0" tabindex="0" role="button" aria-label="Điểm 1, 06:00, Cháo lòng bánh hỏi Hà Thanh"><g class="mk-in"><circle class="pulse" r="14"/><circle class="dot" r="13"/><text y="4.5">1</text></g></g><g class="mk cat-see" data-i="1" tabindex="0" role="button" aria-label="Điểm 2, 07:15, Tháp Bánh Ít"><g class="mk-in"><circle class="pulse" r="14"/><circle class="dot" r="13"/><text y="4.5">2</text></g></g><g class="mk cat-see" data-i="2" tabindex="0" role="button" aria-label="Điểm 3, 10:15, Biển Kỳ Co"><g class="mk-in"><circle class="pulse" r="14"/><circle class="dot" r="13"/><text y="4.5">3</text></g></g><g class="mk cat-see" data-i="3" tabindex="0" role="button" aria-label="Điểm 4, 11:00, Eo Gió"><g class="mk-in"><circle class="pulse" r="14"/><circle class="dot" r="13"/><text y="4.5">4</text></g></g><g class="mk cat-food" data-i="4" tabindex="0" role="button" aria-label="Điểm 5, 13:00, Bún tôm rạm Minh Đạo"><g class="mk-in"><circle class="pulse" r="14"/><circle class="dot" r="13"/><text y="4.5">5</text></g></g><g class="mk cat-see" data-i="5" tabindex="0" role="button" aria-label="Điểm 6, 14:30, ExploraScience Quy Nhơn"><g class="mk-in"><circle class="pulse" r="14"/><circle class="dot" r="13"/><text y="4.5">6</text></g></g><g class="mk cat-see" data-i="6" tabindex="0" role="button" aria-label="Điểm 7, 16:05, Nhà lưu niệm Hàn Mạc Tử"><g class="mk-in"><circle class="pulse" r="14"/><circle class="dot" r="13"/><text y="4.5">7</text></g></g><g class="mk cat-see" data-i="7" tabindex="0" role="button" aria-label="Điểm 8, 17:05, Bãi tắm Hoàng Hậu"><g class="mk-in"><circle class="pulse" r="14"/><circle class="dot" r="13"/><text y="4.5">8</text></g></g><g class="mk cat-food" data-i="8" tabindex="0" role="button" aria-label="Điểm 9, 18:15, Nem nướng Nở"><g class="mk-in"><circle class="pulse" r="14"/><circle class="dot" r="13"/><text y="4.5">9</text></g></g><g class="mk cat-food est" data-i="9" tabindex="0" role="button" aria-label="Điểm 10, 19:20, Chè buổi tối"><g class="mk-in"><circle class="pulse" r="14"/><circle class="dot" r="13"/><text y="4.5">10</text></g></g><g class="mk cat-drink" data-i="10" tabindex="0" role="button" aria-label="Điểm 11, 20:00, Nước đậu sương sáo Cô Năm"><g class="mk-in"><circle class="pulse" r="14"/><circle class="dot" r="13"/><text y="4.5">11</text></g></g><g class="mk cat-shop" data-i="11" tabindex="0" role="button" aria-label="Điểm 12, 20:45, Cửa hàng Mận Khoa"><g class="mk-in"><circle class="pulse" r="14"/><circle class="dot" r="13"/><text y="4.5">12</text></g></g>
+</svg>
+<div class="north" aria-hidden="true"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M7 1l5 13-5-3-5 3z" fill="#0C3B46"/></svg><span>B</span></div>
+<button type="button" class="map-btn" id="map-ov" aria-pressed="false">Xem toàn tuyến</button>
+<div class="map-now" id="map-now"><span class="mn-n" id="mn-n">12</span><span class="mn-txt"><span class="mn-t" id="mn-t">Toàn tuyến</span><span class="mn-s" id="mn-s">12 điểm trong ngày, cuộn xuống để theo dõi</span></span></div>
+</div>
+</aside>
+<div class="wrap">
+<header class="hero">
+<svg class="banner" viewBox="0 0 840 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Minh họa biển Quy Nhơn lúc hoàng hôn với tháp Chăm">
+<rect width="840" height="400" fill="#F9CFA3"/><rect y="170" width="840" height="230" fill="#FADDB8"/>
+<circle cx="600" cy="196" r="118" fill="#F6B93B" opacity="0.28"/><circle cx="600" cy="196" r="84" fill="#F6B93B"/>
+<path d="M232 96q10-10 20 0q10-10 20 0" stroke="#0C3B46" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M300 70q8-8 16 0q8-8 16 0" stroke="#0C3B46" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M0 322Q60 302 120 322T240 322T360 322T480 322T600 322T720 322T840 322V400H0z" fill="#2A9AA6"/>
+<path d="M0 348Q60 330 120 348T240 348T360 348T480 348T600 348T720 348T840 348V400H0z" fill="#1B7F8C"/>
+<path d="M0 374Q60 358 120 374T240 374T360 374T480 374T600 374T720 374T840 374V400H0z" fill="#0E4F5E"/>
+<path d="M380 316l60 0l-10 14l-40 0z" fill="#A9361A"/><path d="M410 262l0 52l-30 0z" fill="#ffffff"/><path d="M414 276l0 38l22 0z" fill="#E8643C"/>
+<path d="M610 400L650 336Q720 312 840 318V400z" fill="#0A3A47"/>
+<path d="M700 272h84v52h-84z" fill="#0A3A47"/><path d="M706 272L778 272L770 250L714 250z" fill="#0A3A47"/><path d="M716 250L768 250L762 232L722 232z" fill="#0A3A47"/><path d="M726 232L758 232L753 216L731 216z" fill="#0A3A47"/><path d="M733 216L751 216L742 194z" fill="#0A3A47"/><path d="M732 324v-26a10 10 0 0 1 20 0v26z" fill="#F6B93B"/>
+</svg>
+<div class="hero-text">
+<span class="date">THỨ BẢY · 28/11/2026</span>
+<h1>Quy Nhơn một ngày</h1>
+<p class="lead">Bấm vào từng điểm để xem bối cảnh và mở Google Maps. Tối tự do, sáng 29/11 chỉ về Sài Gòn.</p>
+<div class="bar">
+<div class="legend"><span class="chip food">4 món ăn</span><span class="chip drink">1 món uống</span><span class="chip see">6 điểm đến</span><span class="chip shop">1 chỗ mua quà</span></div>
+<button class="toggle" id="toggle" type="button">Mở tất cả</button>
+</div>
+</div>
+</header>
+<main>
+<section class="sec"><div class="sec-head"><h2>Sáng</h2><p>Tháp Chăm, Kỳ Co rồi Eo Gió</p></div><div class="list"><details class="stop cat-food" id="d0">
+<summary>
+<span class="time">06:00</span>
+<span class="main"><span class="name">Cháo lòng bánh hỏi Hà Thanh</span><span class="short">Ăn xong đi thẳng Tháp Bánh Ít</span></span>
+<span class="pin" aria-hidden="true">1</span>
+<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+</summary>
+<div class="body">
+<img class="photo" src="img/chaolong.jpg" alt="Đĩa bánh hỏi, rau sống và lòng heo" loading="lazy" style="">
+<div class="inner">
+<span class="tag">Ăn sáng</span>
+<p class="desc">Tô cháo lòng nóng ăn cùng bánh hỏi chấm nước mắm. Ăn sớm cho chắc bụng rồi chạy sang Tháp Bánh Ít.</p>
+<dl class="facts"><div class="fact"><dt>Thời gian</dt><dd>Khoảng 45 phút</dd></div><div class="fact"><dt>Giờ mở cửa</dt><dd>6:00–10:30 theo quán Hồng Thanh, 22 Phan Bội Châu</dd></div></dl>
+<p class="warn">Mình chưa đọc được link này. Quán gần trùng tên nhất trên bản đồ là Hồng Thanh nên hãy kiểm tra giờ và địa chỉ trên Google Maps.</p>
+<div class="actions">
+<a class="btn primary" href="https://maps.app.goo.gl/RfTHgqJNPXAgszXX6?g_st=ic" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mở Google Maps</a>
+
+</div>
+</div>
+</div>
+</details>
+<details class="stop cat-see" id="d1">
+<summary>
+<span class="time">07:15</span>
+<span class="main"><span class="name">Tháp Bánh Ít</span><span class="short">Cụm tháp Chăm, đi ngay sau bữa sáng</span></span>
+<span class="pin" aria-hidden="true">2</span>
+<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+</summary>
+<div class="body">
+<img class="photo" src="img/banhit.jpg" alt="Tháp Bánh Ít bằng gạch đỏ dưới trời xanh" loading="lazy" style="">
+<div class="inner">
+<span class="tag">Tham quan</span>
+<p class="desc">Cụm tháp Chăm cổ trên đồi, nhìn xuống cả vùng xung quanh. Sáng sớm mát và ít khách. Có xe điện chở lên đồi nếu ngại leo bậc thang.</p>
+<dl class="facts"><div class="fact"><dt>Di chuyển</dt><dd>Khoảng 16 km, chạy xe khoảng 30 phút từ trung tâm</dd></div><div class="fact"><dt>Thời gian</dt><dd>Khoảng 1 giờ 30</dd></div><div class="fact"><dt>Giờ mở cửa</dt><dd>7:00–18:00</dd></div><div class="fact"><dt>Vé</dt><dd>Khoảng 15.000đ, gửi xe 5.000–10.000đ</dd></div><div class="fact"><dt>Địa chỉ</dt><dd>Thôn Đại Lộc, xã Phước Hiệp, Tuy Phước</dd></div></dl>
+
+<div class="actions">
+<a class="btn primary" href="https://maps.app.goo.gl/Xuc8zEPDT9QzXTPm8" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mở Google Maps</a>
+<a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&destination=13.8684236,109.1352191" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>Chỉ đường</a>
+</div>
+</div>
+</div>
+</details>
+<details class="stop cat-see" id="d2">
+<summary>
+<span class="time">10:15</span>
+<span class="main"><span class="name">Biển Kỳ Co</span><span class="short">Ghé chụp ảnh một chút</span></span>
+<span class="pin" aria-hidden="true">3</span>
+<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+</summary>
+<div class="body">
+<img class="photo" src="img/kyco.jpg" alt="Toàn cảnh bãi biển Kỳ Co, nước xanh ngọc giữa các dãy núi" loading="lazy" style="">
+<div class="inner">
+<span class="tag">Biển</span>
+<p class="desc">Đi đường bộ vào cổng chính, không đi cano. Chụp ảnh trên bãi và dọc bờ biển một chút rồi sang Eo Gió.</p>
+<dl class="facts"><div class="fact"><dt>Di chuyển</dt><dd>Từ Tháp Bánh Ít khoảng 1 giờ 15, từ trung tâm khoảng 20–25 km</dd></div><div class="fact"><dt>Thời gian</dt><dd>Khoảng 45 phút</dd></div><div class="fact"><dt>Giờ mở cửa</dt><dd>7:30–17:00</dd></div><div class="fact"><dt>Chi phí</dt><dd>Vé vào khu khoảng 100.000đ, xe trung chuyển chặng cuối khoảng 40.000đ mỗi người, giá tham khảo</dd></div></dl>
+<p class="warn">Cuối tháng 11 là mùa mưa. Nếu trời mưa lớn, rút ngắn Kỳ Co và Eo Gió, rồi ở lâu hơn ở ExploraScience vì đó là điểm trong nhà.</p>
+<div class="actions">
+<a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=13.8499207,109.291844&query_place_id=ChIJFeOfLPJpbzERc0T4U1f-ByM" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mở Google Maps</a>
+<a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&destination=13.8499207,109.291844" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>Chỉ đường</a>
+</div>
+</div>
+</div>
+</details>
+<details class="stop cat-see" id="d3">
+<summary>
+<span class="time">11:00</span>
+<span class="main"><span class="name">Eo Gió</span><span class="short">Điểm chính của buổi sáng</span></span>
+<span class="pin" aria-hidden="true">4</span>
+<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+</summary>
+<div class="body">
+<img class="photo" src="img/eogio.jpg" alt="Vịnh nhỏ ở Eo Gió lúc hoàng hôn, có đường đi bộ lát đá ven vách" loading="lazy" style="">
+<div class="inner">
+<span class="tag">Điểm chính</span>
+<p class="desc">Mũi đá nhô ra biển ôm một vịnh nhỏ nước xanh, có đường đi bộ lát đá ven vách để ngắm và chụp ảnh. Đây là điểm chính của buổi sáng nên dành nhiều thời gian nhất ở đây.</p>
+<dl class="facts"><div class="fact"><dt>Di chuyển</dt><dd>Từ Kỳ Co khoảng 10–15 phút chạy xe, từ trung tâm khoảng 20 km</dd></div><div class="fact"><dt>Thời gian</dt><dd>Khoảng 1 giờ 15, nhiều người thấy 30 phút là đủ</dd></div><div class="fact"><dt>Giờ mở cửa</dt><dd>5:30–18:30</dd></div><div class="fact"><dt>Vé</dt><dd>Khoảng 22.000–25.000đ, có bãi đỗ xe rộng phía trước</dd></div></dl>
+
+<div class="actions">
+<a class="btn primary" href="https://maps.app.goo.gl/75QCPpwqY5W6Gpe88" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mở Google Maps</a>
+<a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&destination=13.8861097,109.2925926" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>Chỉ đường</a>
+</div>
+</div>
+</div>
+</details></div></section><section class="sec"><div class="sec-head"><h2>Trưa và chiều</h2><p>Về trung tâm, rồi sang cụm Quy Hòa</p></div><div class="list"><details class="stop cat-food" id="d4">
+<summary>
+<span class="time">13:00</span>
+<span class="main"><span class="name">Bún tôm rạm Minh Đạo</span><span class="short">Tô bún đậm vị Phú Mỹ</span></span>
+<span class="pin" aria-hidden="true">5</span>
+<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+</summary>
+<div class="body">
+<img class="photo" src="img/buntomram.jpg" alt="Tô bún tôm rạm kèm đĩa rau sống" loading="lazy" style="aspect-ratio:4/3;object-position:50% 82%;">
+<div class="inner">
+<span class="tag">Ăn trưa</span>
+<p class="desc">Bún tôm rạm kiểu Phú Mỹ, Bình Định, vị hơi mặn, tô đầy đặn. Ăn kèm rau sống và bánh tráng gạo lứt.</p>
+<dl class="facts"><div class="fact"><dt>Thời gian</dt><dd>Khoảng 35 phút</dd></div><div class="fact"><dt>Giá</dt><dd>Khoảng 20.000–25.000đ một tô</dd></div><div class="fact"><dt>Giờ mở cửa</dt><dd>Chưa có trên bản đồ</dd></div><div class="fact"><dt>Địa chỉ</dt><dd>52 Tô Hiến Thành</dd></div></dl>
+
+<div class="actions">
+<a class="btn primary" href="https://maps.app.goo.gl/TWcybtVeF77bPQPB8?g_st=ic" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mở Google Maps</a>
+<a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&destination=13.7620086,109.211639" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>Chỉ đường</a>
+</div>
+</div>
+</div>
+</details>
+<details class="stop cat-see" id="d5">
+<summary>
+<span class="time">14:30</span>
+<span class="main"><span class="name">ExploraScience Quy Nhơn</span><span class="short">Cụm Quy Hòa, đi chung với Hàn Mạc Tử</span></span>
+<span class="pin" aria-hidden="true">6</span>
+<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+</summary>
+<div class="body">
+<img class="photo" src="img/explora.jpg" alt="Phòng trưng bày hệ Mặt Trời với mô hình các hành tinh" loading="lazy" style="">
+<div class="inner">
+<span class="tag">Tham quan</span>
+<p class="desc">Trung tâm khám phá khoa học với nhiều gian trưng bày tự tay thử, phòng chiếu phim và khu chơi ngoài trời. Đi trước, rồi sang nhà lưu niệm Hàn Mạc Tử ngay bên cạnh.</p>
+<dl class="facts"><div class="fact"><dt>Thời gian</dt><dd>Khoảng 1 giờ 30</dd></div><div class="fact"><dt>Giờ mở cửa</dt><dd>Ca chiều 14:00–17:30, nghỉ Thứ Hai và Thứ Ba</dd></div><div class="fact"><dt>Địa chỉ</dt><dd>10 Đại lộ Khoa học</dd></div></dl>
+
+<div class="actions">
+<a class="btn primary" href="https://maps.app.goo.gl/EdrFonj5MmQ9NmaA9" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mở Google Maps</a>
+<a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&destination=13.7176688,109.2135205" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>Chỉ đường</a>
+</div>
+</div>
+</div>
+</details>
+<details class="stop cat-see" id="d6">
+<summary>
+<span class="time">16:05</span>
+<span class="main"><span class="name">Nhà lưu niệm Hàn Mạc Tử</span><span class="short">Cụm Quy Hòa, sát ExploraScience</span></span>
+<span class="pin" aria-hidden="true">7</span>
+<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+</summary>
+<div class="body">
+<img class="photo" src="img/hanmactu.jpg" alt="Con đường dưới rặng dừa dẫn tới tòa nhà trắng ở Quy Hòa" loading="lazy" style="">
+<div class="inner">
+<span class="tag">Tham quan</span>
+<p class="desc">Ngôi nhà nhỏ yên tĩnh nơi nhà thơ Hàn Mạc Tử sống những năm cuối đời, nhìn ra biển Quy Hòa. Vào xem thư từ, bản thảo và đồ dùng của ông.</p>
+<dl class="facts"><div class="fact"><dt>Thời gian</dt><dd>Khoảng 45 phút</dd></div><div class="fact"><dt>Giờ mở cửa</dt><dd>Thứ Bảy 6:00–21:00</dd></div><div class="fact"><dt>Vé</dt><dd>Khoảng 5.000đ</dd></div></dl>
+
+<div class="actions">
+<a class="btn primary" href="https://maps.app.goo.gl/zAqQ6Q5yeV2WnVdh7" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mở Google Maps</a>
+<a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&destination=13.721583,109.2163779" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>Chỉ đường</a>
+</div>
+</div>
+</div>
+</details>
+<details class="stop cat-see" id="d7">
+<summary>
+<span class="time">17:05</span>
+<span class="main"><span class="name">Bãi tắm Hoàng Hậu</span><span class="short">Bãi đá trứng lúc nắng chiều</span></span>
+<span class="pin" aria-hidden="true">8</span>
+<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+</summary>
+<div class="body">
+<img class="photo" src="img/hoanghau.jpg" alt="Bãi đá trứng và sóng biển nhìn về thành phố" loading="lazy" style="">
+<div class="inner">
+<span class="tag">Tham quan</span>
+<p class="desc">Bờ biển phủ đầy những viên đá tròn nhẵn bóng. Ghé trên đường về trung tâm, nắng chiều dịu nên chụp ảnh đẹp.</p>
+<dl class="facts"><div class="fact"><dt>Thời gian</dt><dd>Khoảng 40 phút</dd></div><div class="fact"><dt>Giờ mở cửa</dt><dd>Cả ngày</dd></div><div class="fact"><dt>Lưu ý</dt><dd>Nhiều đá nên chỉ ngắm, không tắm. Gửi xe vài nghìn đồng</dd></div></dl>
+
+<div class="actions">
+<a class="btn primary" href="https://maps.app.goo.gl/Q7rGN1wnMYFR5LwD9" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mở Google Maps</a>
+<a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&destination=13.742366,109.2156729" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>Chỉ đường</a>
+</div>
+</div>
+</div>
+</details></div></section><section class="sec"><div class="sec-head"><h2>Tối</h2><p>Tối tự do, thong thả ăn uống và mua quà</p></div><div class="list"><details class="stop cat-food" id="d8">
+<summary>
+<span class="time">18:15</span>
+<span class="main"><span class="name">Nem nướng Nở</span><span class="short">Bữa tối lớn của cả ngày</span></span>
+<span class="pin" aria-hidden="true">9</span>
+<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+</summary>
+<div class="body">
+<img class="photo" src="img/nemno.jpg" alt="Đĩa thịt nướng, nem nướng, rau sống và chén nước chấm" loading="lazy" style="">
+<div class="inner">
+<span class="tag">Ăn tối</span>
+<p class="desc">Nem nướng than hồng cuốn bánh tráng với rau sống, chấm nước tương đậm đà. Đến trước 19:00 để kịp gọi món.</p>
+<dl class="facts"><div class="fact"><dt>Thời gian</dt><dd>Khoảng 45 phút</dd></div><div class="fact"><dt>Giờ mở cửa</dt><dd>14:30–20:00</dd></div><div class="fact"><dt>Địa chỉ</dt><dd>51 Nguyễn Diêu</dd></div></dl>
+
+<div class="actions">
+<a class="btn primary" href="https://maps.app.goo.gl/Edsi3hqgoeY6DEP2A?g_st=ic" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mở Google Maps</a>
+<a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&destination=13.7952701,109.1882719" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>Chỉ đường</a>
+</div>
+</div>
+</div>
+</details>
+<details class="stop cat-food" id="d9">
+<summary>
+<span class="time">19:20</span>
+<span class="main"><span class="name">Chè buổi tối</span><span class="short">Món ngọt cho buổi tối thong thả</span></span>
+<span class="pin" aria-hidden="true">10</span>
+<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+</summary>
+<div class="body">
+<svg class="scene" viewBox="0 0 600 280" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Những ly chè nhiều lớp màu"><rect width="600" height="280" fill="#DDF0E1"/><rect y="226" width="600" height="54" fill="#B7D9C1"/><g transform="translate(0 0)"><polygon points="100,190 190,190 186,230 104,230" fill="#8E2F3A"/><polygon points="96,150 194,150 190,190 100,190" fill="#7BC36A"/><polygon points="92,110 198,110 194,150 96,150" fill="#FFF8EA"/><path d="M90 90h110l-14 140h-82z" fill="#ffffff" fill-opacity=".25" stroke="#0C3B46" stroke-width="4" stroke-linejoin="round"/><path d="M165 100L190 44" stroke="#E8643C" stroke-width="7" stroke-linecap="round"/></g><g transform="translate(170 0)"><polygon points="100,190 190,190 186,230 104,230" fill="#F6B93B"/><polygon points="96,150 194,150 190,190 100,190" fill="#FFF8EA"/><polygon points="92,110 198,110 194,150 96,150" fill="#7BC36A"/><path d="M90 90h110l-14 140h-82z" fill="#ffffff" fill-opacity=".25" stroke="#0C3B46" stroke-width="4" stroke-linejoin="round"/><path d="M165 100L190 44" stroke="#4E9F6B" stroke-width="7" stroke-linecap="round"/></g><g transform="translate(340 0)"><polygon points="100,190 190,190 186,230 104,230" fill="#B58BD0"/><polygon points="96,150 194,150 190,190 100,190" fill="#9BD57B"/><polygon points="92,110 198,110 194,150 96,150" fill="#FFF8EA"/><path d="M90 90h110l-14 140h-82z" fill="#ffffff" fill-opacity=".25" stroke="#0C3B46" stroke-width="4" stroke-linejoin="round"/><path d="M165 100L190 44" stroke="#F6B93B" stroke-width="7" stroke-linecap="round"/></g><circle cx="154" cy="106" r="6" fill="#E8643C"/><circle cx="324" cy="104" r="6" fill="#E8643C"/><circle cx="494" cy="106" r="6" fill="#E8643C"/></svg>
+<div class="inner">
+<span class="tag">Tráng miệng</span>
+<p class="desc">Ăn chè tráng miệng ở trung tâm, tối nay không phải vội.</p>
+<dl class="facts"><div class="fact"><dt>Thời gian</dt><dd>Khoảng 30 phút</dd></div></dl>
+<p class="warn">Mình chưa đọc được link này nên chưa biết đúng quán nào. Bấm vào bản đồ để xem giờ mở cửa của quán bạn đã lưu.</p>
+<div class="actions">
+<a class="btn primary" href="https://maps.app.goo.gl/K9yZU5fqoVdTbZvTA?g_st=ic" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mở Google Maps</a>
+
+</div>
+</div>
+</div>
+</details>
+<details class="stop cat-drink" id="d10">
+<summary>
+<span class="time">20:00</span>
+<span class="main"><span class="name">Nước đậu sương sáo Cô Năm</span><span class="short">Gần biển, dạo bờ biển sau đó</span></span>
+<span class="pin" aria-hidden="true">11</span>
+<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+</summary>
+<div class="body">
+<img class="photo" src="img/conam.jpg" alt="Ba ly nước đậu sương sáo" loading="lazy" style="">
+<div class="inner">
+<span class="tag">Uống</span>
+<p class="desc">Quán nước đậu xanh sương sáo lâu năm, đông khách địa phương. Uống xong dạo bờ biển Xuân Diệu cho mát.</p>
+<dl class="facts"><div class="fact"><dt>Thời gian</dt><dd>Khoảng 30 phút</dd></div><div class="fact"><dt>Giờ mở cửa</dt><dd>12:30–23:00</dd></div><div class="fact"><dt>Giá</dt><dd>Khoảng 12.000đ một ly, giá tham khảo</dd></div><div class="fact"><dt>Địa chỉ</dt><dd>160 Xuân Diệu</dd></div></dl>
+
+<div class="actions">
+<a class="btn primary" href="https://maps.app.goo.gl/dyGs2V2PsL8JED3G8" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mở Google Maps</a>
+<a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&destination=13.7686406,109.2315472" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>Chỉ đường</a>
+</div>
+</div>
+</div>
+</details>
+<details class="stop cat-shop" id="d11">
+<summary>
+<span class="time">20:45</span>
+<span class="main"><span class="name">Cửa hàng Mận Khoa</span><span class="short">Đặc sản Bình Định mang về</span></span>
+<span class="pin" aria-hidden="true">12</span>
+<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+</summary>
+<div class="body">
+<img class="photo" src="img/mankhoa.jpg" alt="Kệ đặc sản và hải sản khô trong cửa hàng" loading="lazy" style="">
+<div class="inner">
+<span class="tag">Mua quà</span>
+<p class="desc">Cửa hàng đặc sản Bình Định và hải sản khô, chủ quán nói được tiếng Anh. Mua tối nay để sáng mai khỏi vội trước khi về Sài Gòn.</p>
+<dl class="facts"><div class="fact"><dt>Thời gian</dt><dd>Khoảng 30 phút</dd></div><div class="fact"><dt>Giờ mở cửa</dt><dd>7:00–22:30</dd></div><div class="fact"><dt>Địa chỉ</dt><dd>58 Vũ Bảo</dd></div></dl>
+
+<div class="actions">
+<a class="btn primary" href="https://maps.app.goo.gl/adgncD5em1poUWXW8" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mở Google Maps</a>
+<a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&destination=13.7664651,109.2176458" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>Chỉ đường</a>
+</div>
+</div>
+</div>
+</details></div></section>
+<div class="tips">
+<div class="tip sea"><h3>Mang theo</h3><p>Mũ, kem chống nắng, giày dễ đi, pin dự phòng để chụp ảnh và tiền mặt. Tháp Bánh Ít, Kỳ Co và Eo Gió đều thu vé và phí gửi xe bằng tiền mặt.</p></div>
+<div class="tip leaf"><h3>Giờ đi lại chỉ là ước lượng</h3><p>Nên mở Google Maps để xem đường và thời gian thực tế vào hôm đi. Buổi sáng đi xa nên khởi hành đúng 6:45.</p></div>
+</div>
+</main>
+<p class="foot">Ảnh lấy từ Google Maps, do người dùng đóng góp. Chè buổi tối chưa có ảnh nên dùng tranh minh họa. Muốn xem thêm ảnh, bấm Mở Google Maps rồi chọn mục Ảnh.</p>
+</div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('toggle');
+  var items=document.querySelectorAll('details.stop');
+  function allOpen(){for(var i=0;i<items.length;i++){if(!items[i].open)return false;}return true;}
+  function sync(){btn.textContent=allOpen()?'Thu gọn tất cả':'Mở tất cả';}
+  btn.addEventListener('click',function(){
+    var o=!allOpen();
+    for(var i=0;i<items.length;i++){items[i].open=o;}
+    sync();
+  });
+  for(var i=0;i<items.length;i++){items[i].addEventListener('toggle',sync);}
+})();
+</script>
+<script>
+(function(){
+  var D={"W": 1027.0, "H": 1105.7, "stops": [{"x": 583.8, "y": 713.2, "cat": "food", "t": "06:00", "n": "Cháo lòng bánh hỏi Hà Thanh", "est": true}, {"x": 82.3, "y": 174.6, "cat": "see", "t": "07:15", "n": "Tháp Bánh Ít", "est": false}, {"x": 928.9, "y": 276.9, "cat": "see", "t": "10:15", "n": "Biển Kỳ Co", "est": false}, {"x": 932.9, "y": 76.8, "cat": "see", "t": "11:00", "n": "Eo Gió", "est": false}, {"x": 495.3, "y": 762.9, "cat": "food", "t": "13:00", "n": "Bún tôm rạm Minh Đạo", "est": false}, {"x": 505.5, "y": 1008.0, "cat": "see", "t": "14:30", "n": "ExploraScience Quy Nhơn", "est": false}, {"x": 521.0, "y": 986.4, "cat": "see", "t": "16:05", "n": "Nhà lưu niệm Hàn Mạc Tử", "est": false}, {"x": 517.1, "y": 871.5, "cat": "see", "t": "17:05", "n": "Bãi tắm Hoàng Hậu", "est": false}, {"x": 369.0, "y": 579.0, "cat": "food", "t": "18:15", "n": "Nem nướng Nở", "est": false}, {"x": 551.3, "y": 724.2, "cat": "food", "t": "19:20", "n": "Chè buổi tối", "est": true}, {"x": 602.9, "y": 726.2, "cat": "drink", "t": "20:00", "n": "Nước đậu sương sáo Cô Năm", "est": false}, {"x": 527.8, "y": 738.2, "cat": "shop", "t": "20:45", "n": "Cửa hàng Mận Khoa", "est": false}]};
+  var svg=document.getElementById('map');
+  var cards=[].slice.call(document.querySelectorAll('details.stop'));
+  var mks=[].slice.call(svg.querySelectorAll('.mk'));
+  var labs=[].slice.call(svg.querySelectorAll('.lab'));
+  var done=document.getElementById('route-done'),rest=document.getElementById('route-rest');
+  var now=document.getElementById('map-now'),mnN=document.getElementById('mn-n'),mnT=document.getElementById('mn-t'),mnS=document.getElementById('mn-s');
+  var btn=document.getElementById('map-ov');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var P=D.stops,active=-1,lockOv=false,view=null,raf=0,anim=0,rafScroll=0;
+  function size(){var r=svg.getBoundingClientRect();return{w:Math.max(r.width,1),h:Math.max(r.height,1)};}
+  function ovTarget(){var s=size(),a=s.w/s.h,m=30,w=D.W+m*2,h=D.H+m*2;var ww=w,hh=w/a;if(hh<h){hh=h;ww=h*a;}return{cx:D.W/2,cy:D.H/2,w:ww};}
+  function zoomTarget(i){var s=size(),a=s.w/s.h,h=420,w=h*a;if(w<300){w=300;}return{cx:P[i].x,cy:P[i].y,w:w};}
+  function target(){return(lockOv||active<0)?ovTarget():zoomTarget(active);}
+  function paint(v){
+    var s=size(),h=v.w*s.h/s.w,k=v.w/s.w;
+    svg.setAttribute('viewBox',(v.cx-v.w/2).toFixed(1)+' '+(v.cy-h/2).toFixed(1)+' '+v.w.toFixed(1)+' '+h.toFixed(1));
+    for(var i=0;i<mks.length;i++){mks[i].setAttribute('transform','translate('+P[i].x+' '+P[i].y+') scale('+k.toFixed(4)+')');}
+    for(var j=0;j<labs.length;j++){labs[j].setAttribute('transform','translate('+labs[j].getAttribute('data-x')+' '+labs[j].getAttribute('data-y')+') scale('+k.toFixed(4)+')');}
+  }
+  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+  function go(t,instant){
+    cancelAnimationFrame(anim);
+    svg.classList.toggle('ov',lockOv||active<0);
+    if(instant||reduce||!view){view=t;paint(view);return;}
+    var f=view,t0=performance.now(),dur=700;
+    function step(n){
+      var p=Math.min(1,(n-t0)/dur),e=ease(p);
+      view={cx:f.cx+(t.cx-f.cx)*e,cy:f.cy+(t.cy-f.cy)*e,w:Math.exp(Math.log(f.w)+(Math.log(t.w)-Math.log(f.w))*e)};
+      paint(view);
+      if(p<1){anim=requestAnimationFrame(step);}
+    }
+    anim=requestAnimationFrame(step);
+  }
+  function pathOf(a,b){var d='';for(var i=a;i<=b;i++){d+=(d?' L':'M')+P[i].x+' '+P[i].y;}return d;}
+  function routes(){
+    done.setAttribute('d',active>0?pathOf(0,active):'');
+    rest.setAttribute('d',pathOf(Math.max(active,0),P.length-1));
+  }
+  function mark(){
+    for(var i=0;i<mks.length;i++){
+      mks[i].classList.toggle('on',i===active);
+      mks[i].classList.toggle('past',i<active);
+      cards[i].classList.toggle('cur',i===active);
+    }
+    if(active>=0){
+      var p=P[active];
+      now.className='map-now cat-'+p.cat;
+      mnN.textContent=active+1;
+      mnT.textContent=p.t+' · '+p.n;
+      mnS.textContent=p.est?'Vị trí ước lượng, quán chưa xác nhận':'Điểm '+(active+1)+' trên '+P.length;
+    }else{
+      now.className='map-now';
+      mnN.textContent=P.length;
+      mnT.textContent='Toàn tuyến';
+      mnS.textContent=P.length+' điểm trong ngày, cuộn xuống để theo dõi';
+    }
+    routes();
+  }
+  function pick(){
+    var vh=window.innerHeight,mid=vh*.42;
+    if(cards[0].getBoundingClientRect().top>vh*.8){return -1;}
+    var best=0,bd=1e9;
+    for(var i=0;i<cards.length;i++){
+      var r=cards[i].getBoundingClientRect(),d=(r.top<=mid&&r.bottom>=mid)?0:Math.min(Math.abs(r.top-mid),Math.abs(r.bottom-mid));
+      if(d<bd){bd=d;best=i;}
+    }
+    return best;
+  }
+  function update(instant){
+    var n=pick();
+    if(n!==active){active=n;mark();go(target(),instant);}
+    else if(instant){go(target(),true);}
+  }
+  function onScroll(){if(rafScroll)return;rafScroll=requestAnimationFrame(function(){rafScroll=0;update(false);});}
+  function goTo(i){
+    cards[i].open=true;
+    cards[i].scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  }
+  mks.forEach(function(m,i){
+    m.addEventListener('click',function(){goTo(i);});
+    m.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();goTo(i);}});
+  });
+  btn.addEventListener('click',function(){
+    lockOv=!lockOv;
+    btn.setAttribute('aria-pressed',lockOv?'true':'false');
+    btn.textContent=lockOv?'Theo từng điểm':'Xem toàn tuyến';
+    go(target(),false);
+  });
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',function(){update(true);});
+  cards.forEach(function(c){c.addEventListener('toggle',onScroll);});
+  active=pick();mark();go(target(),true);
+})();
+</script>
+</body>
+</html>
