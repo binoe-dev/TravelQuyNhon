@@ -26,7 +26,7 @@ html,body{margin:0}
 body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
 .wrap{max-width:620px;margin:0 auto;padding:0 16px 56px}
 .hero{margin:0 -16px;position:relative}
-.banner{display:block;width:100%;height:230px}
+.banner{display:block;width:100%;height:auto;aspect-ratio:1500/822;max-height:420px;object-fit:cover;object-position:50% 65%}
 .hero-text{padding:20px 16px 0}
 .date{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:13px;letter-spacing:.06em;padding:6px 12px;border-radius:99px}
 h1{font-family:var(--display);font-weight:800;font-size:44px;line-height:1.02;margin:14px 0 8px;letter-spacing:-.02em;text-wrap:balance}
@@ -82,7 +82,7 @@ summary:focus-visible,.btn:focus-visible,.toggle:focus-visible{outline:3px solid
 @media (max-width:420px){h1{font-size:38px}.fact{grid-template-columns:84px 1fr}summary{grid-template-columns:54px 1fr auto auto}}
 @media (prefers-reduced-motion:reduce){.chev{transition:none}}
 
-.shell{max-width:1000px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:300px minmax(0,640px);gap:28px;justify-content:center;align-items:start}
+.shell{max-width:1100px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:390px minmax(0,640px);gap:28px;justify-content:center;align-items:start}
 .wrap{max-width:none;margin:0;padding:0 0 56px;min-width:0}
 .hero{margin:0}
 .banner{border-radius:0 0 24px 24px}
@@ -91,7 +91,7 @@ summary:focus-visible,.btn:focus-visible,.toggle:focus-visible{outline:3px solid
 .pin{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
 .stop.cur{border-color:var(--c-fg);box-shadow:0 0 0 3px var(--c-bg)}
 .stop.cur[open]{box-shadow:0 0 0 3px var(--c-bg),0 6px 22px rgba(12,59,70,.12)}
-.map-col{position:sticky;top:16px;height:calc(100vh - 32px);max-height:760px;align-self:start}
+.map-col{position:sticky;top:16px;height:calc(100vh - 32px);align-self:start}
 .map-card{position:relative;height:100%;border-radius:24px;overflow:hidden;border:1.5px solid var(--line);background:#CBE7EA}
 .map{display:block;width:100%;height:100%;background:#CBE7EA}
 .mk{cursor:pointer;outline:none;--c-bg:#D6EEF0;--c-fg:#0B5560}
@@ -129,7 +129,6 @@ summary:focus-visible,.btn:focus-visible,.toggle:focus-visible{outline:3px solid
   .shell{grid-template-columns:minmax(0,1fr);gap:0;max-width:640px}
   .map-col{top:0;z-index:30;height:188px;max-height:none;margin:0 -16px;padding:8px 16px;background:var(--ground)}
   .stop{scroll-margin-top:204px}
-  .banner{height:190px}
   .map-now{padding:6px 10px;bottom:10px}
   .mn-n{width:28px;height:28px;border-radius:10px;font-size:14px}
   .mn-s{display:none}
@@ -158,18 +157,7 @@ summary:focus-visible,.btn:focus-visible,.toggle:focus-visible{outline:3px solid
 </aside>
 <div class="wrap">
 <header class="hero">
-<svg class="banner" viewBox="0 0 840 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Minh họa biển Quy Nhơn lúc hoàng hôn với tháp Chăm">
-<rect width="840" height="400" fill="#F9CFA3"/><rect y="170" width="840" height="230" fill="#FADDB8"/>
-<circle cx="600" cy="196" r="118" fill="#F6B93B" opacity="0.28"/><circle cx="600" cy="196" r="84" fill="#F6B93B"/>
-<path d="M232 96q10-10 20 0q10-10 20 0" stroke="#0C3B46" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-<path d="M300 70q8-8 16 0q8-8 16 0" stroke="#0C3B46" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-<path d="M0 322Q60 302 120 322T240 322T360 322T480 322T600 322T720 322T840 322V400H0z" fill="#2A9AA6"/>
-<path d="M0 348Q60 330 120 348T240 348T360 348T480 348T600 348T720 348T840 348V400H0z" fill="#1B7F8C"/>
-<path d="M0 374Q60 358 120 374T240 374T360 374T480 374T600 374T720 374T840 374V400H0z" fill="#0E4F5E"/>
-<path d="M380 316l60 0l-10 14l-40 0z" fill="#A9361A"/><path d="M410 262l0 52l-30 0z" fill="#ffffff"/><path d="M414 276l0 38l22 0z" fill="#E8643C"/>
-<path d="M610 400L650 336Q720 312 840 318V400z" fill="#0A3A47"/>
-<path d="M700 272h84v52h-84z" fill="#0A3A47"/><path d="M706 272L778 272L770 250L714 250z" fill="#0A3A47"/><path d="M716 250L768 250L762 232L722 232z" fill="#0A3A47"/><path d="M726 232L758 232L753 216L731 216z" fill="#0A3A47"/><path d="M733 216L751 216L742 194z" fill="#0A3A47"/><path d="M732 324v-26a10 10 0 0 1 20 0v26z" fill="#F6B93B"/>
-</svg>
+<img class="banner" src="img/ky-co-eo-gio.jpg" alt="Kỳ Co và Eo Gió, Quy Nhơn">
 <div class="hero-text">
 <span class="date">THỨ BẢY · 28/11/2026</span>
 <h1>Quy Nhơn một ngày</h1>
